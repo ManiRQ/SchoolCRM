@@ -7,61 +7,78 @@ revolte:
       services:
         rid_1:
           type: WEB_SERVICE
-          entryPoint: next.config.ts
+          entryPoint: index.js
           specifications:
             cpu: 2
-            memory: 2
+            memory: 1
             storage: 30
           properties:
             port: 8080
-            health: /api/health
-            loadBalancerMode: shared
+            health: /health
+            loadBalancerMode: dedicated
             variables:
-              DATABASE_URL: 'file:/app/data/dev.db'
-              GITHUB_TOKEN: '#{GITHUB_TOKEN}'
+              BASE_URL: /api/v1
+          name: web_service
     qa:
       branch: qa
       services:
         rid_1:
           type: WEB_SERVICE
-          entryPoint: next.config.ts
+          entryPoint: index.js
           specifications:
             cpu: 2
-            memory: 2
+            memory: 1
             storage: 30
           properties:
             port: 8080
-            health: /api/health
-            loadBalancerMode: shared
+            health: /health
+            loadBalancerMode: dedicated
+            variables:
+              BASE_URL: /api/v1
+          name: web_service
     staging:
       branch: staging
       services:
         rid_1:
           type: WEB_SERVICE
-          entryPoint: next.config.ts
+          entryPoint: index.js
           specifications:
             cpu: 2
-            memory: 2
+            memory: 1
             storage: 30
           properties:
             port: 8080
-            health: /api/health
-            loadBalancerMode: shared
+            health: /health
+            loadBalancerMode: dedicated
+            variables:
+              BASE_URL: /api/v1
+          name: web_service
     production:
       branch: main
       services:
         rid_1:
           type: WEB_SERVICE
-          entryPoint: next.config.ts
+          entryPoint: index.js
           specifications:
             cpu: 2
-            memory: 2
-            storage: 50
+            memory: 1
+            storage: 30
             autoScaling:
               replica:
                 min: 1
-                max: 3
+                max: 1
+              utilization:
+                cpu:
+                  target: 70
+                memory:
+                  target: 70
+              behavior:
+                scaleDown:
+                  stabilizationWindow: 300
           properties:
             port: 8080
-            health: /api/health
-            loadBalancerMode: shared
+            health: /health
+            loadBalancerMode: dedicated
+            variables:
+              BASE_URL: /api/v1
+          name: web_service
